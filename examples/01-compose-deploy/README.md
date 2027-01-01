@@ -6,7 +6,7 @@ GeoNode is a Compose stack, not a single container. This pattern gives the servi
 
 ## Files
 
-- `env.sample` — the `.env` keys from the fleet's Node-1 deployment (placeholders for secrets).
+- `env.sample` — the `.env` keys from the fleet's Node-1 deployment (sample values for secrets).
 - `check.sh` — the health probe. Read its header before running it: it probes the SITEURL host, never localhost.
 
 ## Service map (Node-1, verified states after the Docker restart)
@@ -26,7 +26,7 @@ GeoNode is a Compose stack, not a single container. This pattern gives the servi
 GeoNode's nginx answers **444 (close, no response)** to any request whose Host is not its configured `server_name` — the SITEURL host. A `localhost:8083` probe that "connects then closes" is the nginx rule working, NOT an outage. Probe ONLY via the SITEURL host:
 
 ```bash
-SITEURL_HOST=100.106.187.108 bash check.sh
+SITEURL_HOST=<your-siteurl-host> bash check.sh
 # Fleet-verified chain: http://<host>:8083/ -> 302 -> https://<host>:443/ -> 200
 ```
 
@@ -36,7 +36,7 @@ Windows git checkouts write CRLF into shell scripts, and GeoNode's entrypoints b
 
 ## Versions note
 
-- Fleet evidence: Node-1 Compose project (`C:\docker-stacks\geonode`, `geonode-project`), Docker 29.6.1, HTTP 8083 / HTTPS 443, `SITEURL http://100.106.187.108:8083/`, `LETSENCRYPT_MODE=disabled`, GeoServer heap Xms1G/Xmx2G (reduced from 4G/4G, inspect-verified live).
+- Fleet evidence: Node-1 Compose project (`C:\docker-stacks\geonode`, `geonode-project`), Docker 29.6.1, HTTP 8083 / HTTPS 443, `SITEURL http://<your-siteurl-host>:8083/`, `LETSENCRYPT_MODE=disabled`, GeoServer heap Xms1G/Xmx2G (reduced from 4G/4G, inspect-verified live).
 - GeoNode version itself: not in the fleet record used here — to confirm at validation, never guessed.
 - Node-3 GeoNode is NOT installed (Docker resume pending); these patterns scope to Node-1 evidence only.
 

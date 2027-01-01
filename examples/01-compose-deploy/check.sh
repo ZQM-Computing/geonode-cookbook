@@ -6,7 +6,7 @@
 # "connects then closes" is that rule working, not an outage.
 #
 # Usage: SITEURL_HOST=<your SITEURL host> bash check.sh
-#   e.g. SITEURL_HOST=100.106.187.108 bash check.sh
+#   e.g. SITEURL_HOST=<your-siteurl-host> bash check.sh
 # Expected chain (fleet-verified on Node-1):
 #   http://<host>:8083/ -> 302 -> https://<host>:443/ -> 200
 set -u
